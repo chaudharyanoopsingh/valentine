@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at top, #ffafbd, #ffc3a0);
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 50px 70px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+        animation: fadeIn 2s ease;
+    }
+
+    h1 {
+        color: #ff3b6f;
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #555;
+        margin-bottom: 35px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 90px;
+    }
+
+    button {
+        padding: 14px 32px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+
+    #yesBtn {
+        background: linear-gradient(135deg, #ff4d6d, #ff758f);
+        color: white;
+        box-shadow: 0 8px 20px rgba(255,77,109,0.5);
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background: #f1f1f1;
+        position: absolute;
+        left: 140px;
+    }
+
+    .message {
+        display: none;
+        margin-top: 30px;
+        font-size: 26px;
+        color: #ff3b6f;
+        animation: pop 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0.5); opacity: 0; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* floating hearts */
+    .heart {
+        position: absolute;
+        bottom: -50px;
+        font-size: 24px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 0;
+        }
+        20% {
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(-110vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💕</h1>
+    <p>
+        I was thinking about how much brighter my days are with you in them.<br>
+        So I just had to ask…
+    </p>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes, of course 💖</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div class="message" id="finalMessage">
+        You just made my heart very happy 💘🥰
+    </div>
+</div>
+
+<!-- Optional background music -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_7f6f6c6c7d.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const msg = document.getElementById("finalMessage");
+const music = document.getElementById("music");
+
+// move NO button
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 80);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+// YES clicked
+yesBtn.addEventListener("click", () => {
+    msg.style.display = "block";
+    music.play();
+});
+
+// floating hearts generator
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
